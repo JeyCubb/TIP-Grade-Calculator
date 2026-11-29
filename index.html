@@ -13907,18 +13907,35 @@ html[data-active-view="calc"] #calc-view-container,
       }, { passive: true });
     });
 
-    // Keyboard Shortcuts for Zen Mode ('Z' or 'Escape')
+    // Keyboard Shortcuts & System-Switch Listeners for Zen Mode
     window.addEventListener('keydown', (e) => {
       const activeTag = (document.activeElement && document.activeElement.tagName) || '';
-      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+      const isEditingField = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+
+      if (isZenModeActive()) {
+        const isModifierOrNav = e.key === 'Alt' || e.key === 'Tab' || e.key === 'Meta' || e.key === 'OS' || e.key === 'Shift' || e.altKey || e.metaKey;
+        const isExitKey = !isEditingField && (e.key === 'Escape' || e.key === 's' || e.key === 'S');
+        if (isModifierOrNav || isExitKey) {
+          if (e.key === 'Escape') e.preventDefault();
+          exitZenMode();
+          return;
+        }
+      }
+
+      if (isEditingField) return;
 
       if ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         toggleZenMode();
-      } else if (e.key === 'Escape' && isZenModeActive()) {
-        e.preventDefault();
-        exitZenMode();
       }
+    });
+
+    window.addEventListener('blur', () => {
+      if (isZenModeActive()) exitZenMode();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isZenModeActive()) exitZenMode();
     });
   </script>
 
