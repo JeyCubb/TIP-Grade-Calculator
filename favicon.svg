@@ -1,15 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#ea580c"/>
-    </linearGradient>
-  </defs>
-  <!-- Orange Squircle Base (unified JeyCub logo) -->
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bodyGrad)"/>
-  <rect x="4.5" y="4.5" width="55" height="55" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1"/>
-  
-  <!-- Coin Circle & Peso Symbol ₱ -->
-  <circle cx="32" cy="32" r="18" fill="rgba(0, 0, 0, 0.18)" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1"/>
-  <text x="32" y="41.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', monospace" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.35))">₱</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 -80 544 544">
+  <g fill="#FF7A00">
+    <g id="Grid_Locked_Engine_Emblem">
+      <!-- Top Cap Module (1U Wall, 1U Dead Space Notches, 45° Chamfer) -->
+      <polygon points="208,48 400,48 400,80 336,80 336,112 432,112 464,144 176,144 176,112 272,112 272,80 208,80"/>
+      <!-- Left Intake Runner Post (1U Wall, 1U Stub, 1U Gap to Body) -->
+      <polygon points="96,112 112,128 112,160 144,160 144,192 112,192 112,224 144,224 144,256 112,256 112,288 96,304 80,288 80,128"/>
+      <!-- Bottom Oil Pan Module (1U Uniform Normal Thickness, 45° Chamfer) -->
+      <polygon points="176,272 208,272 240,304 432,304 400,336 224,336 192,304 176,304"/>
+      <!-- Right Bracket (1U Left Prongs + 1U Dead Space + 1U Right Bar = 3U) -->
+      <polygon points="496,144 560,144 560,336 496,336 464,304 464,272 496,272 496,304 528,304 528,176 496,176 496,208 464,208 464,176"/>
+      <!-- Central Symmetrical 45° Louvers (1U height, 0.5U=16px equal gaps) -->
+      <polygon points="272,160 368,160 336,192 240,192"/>
+      <polygon points="272,208 368,208 336,240 240,240"/>
+      <polygon points="272,256 368,256 336,288 240,288"/>
+    </g>
+  </g>
 </svg>
