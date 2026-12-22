@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <!-- App Version: v=2.8.0 -->
+  <!-- App Version: v=2.8.1 -->
   <title>JeyCub Grade Calculator</title>
   <script>
     (function() {
@@ -7200,6 +7200,64 @@ html[data-active-view="calc"] #calc-view-container,
       opacity: 1;
     }
 
+    /* 12. UX Clarity Upgrades: Weight Progress, Instructive Empty State & Readable Line Length */
+    .cs-weight-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+    .cs-weight-bar {
+      width: 48px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .cs-weight-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent-primary, #f97316);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    .cs-weight-meter.is-exact { color: var(--color-success, #10b981); }
+    .cs-weight-meter.is-exact .cs-weight-bar-fill { background: var(--color-success, #10b981); }
+    .cs-weight-meter.is-over { color: var(--color-error, #ef4444); }
+    .cs-weight-meter.is-over .cs-weight-bar-fill { background: var(--color-error, #ef4444); }
+    .cs-empty-state {
+      padding: 1rem 0.9rem;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+    .cs-empty-state-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .cs-empty-state-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      max-width: 56ch;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .profile-modal-body p,
+    .profile-modal-body li {
+      max-width: 62ch;
+      line-height: 1.6;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .hc-icon-crossfade, .hc-pulse-confirm, .hc-squash, .hc-shake,
       .hc-rubber-left, .hc-rubber-right, .hc-expand-in, .hc-check-path,
@@ -7360,8 +7418,12 @@ html[data-active-view="calc"] #calc-view-container,
       <section class="card" id="card-cs-section" style="display: flex; flex-direction: column;">
         <div class="cs-scroll-area" id="cs-scroll-area">
           <div class="card-header">
-            <div class="card-title">
+            <div class="card-title" style="display: flex; align-items: center; width: 100%; gap: 0.5rem;">
               <span>Class Standing</span>
+              <div class="cs-weight-meter" id="cs-weight-meter" title="Category weights should sum to 100%">
+                <div class="cs-weight-bar"><div class="cs-weight-bar-fill" id="cs-weight-bar-fill"></div></div>
+                <span id="cs-weight-meter-text">100%</span>
+              </div>
             </div>
           </div>
           <div id="categories"></div>
@@ -10361,6 +10423,7 @@ html[data-active-view="calc"] #calc-view-container,
       const hasAnyScore = hasItemScore || hasExamScore || hasPrevScore;
 
       const csPercent = computeClassStanding();
+      updateWeightProgressAndEmptyState();
       const examPercentVal = computeExam();
       const examPercent = examPercentVal === null ? 0 : examPercentVal;
       const prevPercentVal = getPrevPercent(false);
@@ -10428,7 +10491,8 @@ html[data-active-view="calc"] #calc-view-container,
       });
 
       if (!categoryEls.length) {
-        summaryEl.textContent = '⚠️ Add at least one Class Standing category.';
+        summaryEl.textContent = 'Add at least one Class Standing category using + Add Category below.';
+        showCraftToast('Add a Class Standing category first (+ Add Category)', 'error');
         return;
       }
 
@@ -10439,8 +10503,12 @@ html[data-active-view="calc"] #calc-view-container,
           triggerInlineShake(wInp);
         });
         if (computeBtn) triggerInlineShake(computeBtn);
-        summaryEl.textContent = `⚠️ Category weights must total 100% (currently ${sumWeights.toFixed(0)}%).`;
-        showCraftToast(`Weights total ${sumWeights.toFixed(0)}% — adjust to 100%`, 'error');
+        const diff = 100 - sumWeights;
+        const fixAction = diff > 0
+          ? `add ${diff.toFixed(0)}% more`
+          : `reduce by ${Math.abs(diff).toFixed(0)}%`;
+        summaryEl.textContent = `Category weights total ${sumWeights.toFixed(0)}% — ${fixAction} to reach 100%.`;
+        showCraftToast(`Weights at ${sumWeights.toFixed(0)}% — ${fixAction} to hit 100%`, 'error');
         return;
       }
 
@@ -10451,8 +10519,8 @@ html[data-active-view="calc"] #calc-view-container,
       if (mode === 'term' && prevPercentVal === null) {
         triggerInlineShake(prevGradeEl);
         if (computeBtn) triggerInlineShake(computeBtn);
-        summaryEl.textContent = '⚠️ Enter Prev Term Average % to compute.';
-        showCraftToast('Enter Prev Term Average % to compute', 'error');
+        summaryEl.textContent = 'Enter your Prev. average % (e.g. 86) to compute your target exam score.';
+        showCraftToast('Enter Prev. average % (e.g. 86) first', 'error');
         return;
       }
 
@@ -10465,8 +10533,8 @@ html[data-active-view="calc"] #calc-view-container,
         examTotalEl.classList.add('error-input');
         triggerInlineShake(examTotalEl);
         if (computeBtn) triggerInlineShake(computeBtn);
-        summaryEl.textContent = 'Enter a valid exam total.';
-        showCraftToast('Enter a valid exam total', 'error');
+        summaryEl.textContent = 'Set Exam Total above 0 (e.g. 50 or 100) so the minimum score can be calculated.';
+        showCraftToast('Set Exam Total above 0 (e.g. 50) first', 'error');
         return;
       }
 
@@ -13649,9 +13717,13 @@ html[data-active-view="calc"] #calc-view-container,
     const sheetContainer = document.getElementById('sheet-view-container');
 
     let currentActiveView = document.documentElement.getAttribute('data-active-view') || 'calc';
+    const viewScrollPositions = { calc: 0, sheet: 0 };
 
     function switchView(viewName, animated = true) {
       const prevView = currentActiveView;
+      if (prevView && prevView !== viewName) {
+        viewScrollPositions[prevView] = window.scrollY || document.documentElement.scrollTop || 0;
+      }
       currentActiveView = viewName;
 
       document.body.classList.toggle('view-sheet', viewName === 'sheet');
@@ -13708,9 +13780,10 @@ html[data-active-view="calc"] #calc-view-container,
       } else {
         window.location.hash = viewName;
       }
-      window.scrollTo(0, 0);
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
+      const savedY = viewScrollPositions[viewName] || 0;
+      window.scrollTo(0, savedY);
+      document.body.scrollTop = savedY;
+      document.documentElement.scrollTop = savedY;
     }
 
     if (btnViewToggle) {
@@ -14233,6 +14306,62 @@ html[data-active-view="calc"] #calc-view-container,
     // ==========================================================================
     // HIGH-CRAFT MICRO-INTERACTIONS & TRANSITIONS ENGINE
     // ==========================================================================
+    function updateWeightProgressAndEmptyState() {
+      const cats = [...document.querySelectorAll('#categories .category')];
+      const existingEmpty = document.getElementById('cs-empty-state');
+      if (cats.length === 0) {
+        if (!existingEmpty && categoriesEl) {
+          const empty = document.createElement('div');
+          empty.id = 'cs-empty-state';
+          empty.className = 'cs-empty-state';
+          empty.innerHTML = `
+            <div class="cs-empty-state-title">No Class Standing categories yet</div>
+            <p class="cs-empty-state-desc">Add categories like Assessment Tasks (70%) and Quizzes (30%) so your total weight reaches 100%.</p>
+          `;
+          categoriesEl.appendChild(empty);
+        }
+      } else if (existingEmpty) {
+        existingEmpty.remove();
+      }
+
+      const sumW = cats.reduce((acc, c) => acc + (parseFloat(c.querySelector('.cat-weight')?.value) || 0), 0);
+      const meter = document.getElementById('cs-weight-meter');
+      const fill = document.getElementById('cs-weight-bar-fill');
+      const txt = document.getElementById('cs-weight-meter-text');
+      const computeBtn = document.getElementById('compute');
+      if (meter && fill && txt) {
+        const isExact = Math.abs(sumW - 100) < 0.01 && cats.length > 0;
+        const isOver = sumW > 100.01;
+        meter.classList.toggle('is-exact', isExact);
+        meter.classList.toggle('is-over', isOver);
+        fill.style.width = `${Math.max(0, Math.min(100, sumW))}%`;
+        if (isExact) {
+          txt.textContent = '100%';
+          meter.title = 'Category weights total 100% — ready to compute';
+        } else if (isOver) {
+          const over = (sumW - 100).toFixed(0);
+          txt.textContent = `${sumW.toFixed(0)}% (-${over}%)`;
+          meter.title = `Weights are ${over}% over 100% — reduce a category weight`;
+        } else {
+          const rem = (100 - sumW).toFixed(0);
+          txt.textContent = `${sumW.toFixed(0)}% (+${rem}%)`;
+          meter.title = `Add ${rem}% more weight across categories to reach 100%`;
+        }
+      }
+      if (computeBtn) {
+        if (cats.length === 0) {
+          computeBtn.title = 'Add at least one Class Standing category first';
+        } else if (Math.abs(sumW - 100) >= 0.01) {
+          const diff = 100 - sumW;
+          computeBtn.title = diff > 0
+            ? `Category weights at ${sumW.toFixed(0)}% — add ${diff.toFixed(0)}% more to reach 100%`
+            : `Category weights at ${sumW.toFixed(0)}% — reduce by ${Math.abs(diff).toFixed(0)}% to reach 100%`;
+        } else {
+          computeBtn.title = 'Compute minimum exam score needed for your Target Grade';
+        }
+      }
+    }
+
     function hcReducedMotion() {
       return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     }
