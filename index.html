@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <!-- App Version: v=2.7.3 -->
+  <!-- App Version: v=2.8.0 -->
   <title>JeyCub Grade Calculator</title>
   <script>
     (function() {
@@ -2461,26 +2461,30 @@
       transform: scale(0.96);
     }
 
-    /* Smooth Slide-In View Transition Keyframes */
+    /* Smooth Carousel-Depth View Transition Keyframes */
     @keyframes viewSlideInRight {
       0% {
         opacity: 0;
-        transform: translate3d(36px, 0, 0);
+        transform: translate3d(38px, 0, 0) scale(0.975);
+        filter: blur(2px);
       }
       100% {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
       }
     }
 
     @keyframes viewSlideInLeft {
       0% {
         opacity: 0;
-        transform: translate3d(-36px, 0, 0);
+        transform: translate3d(-38px, 0, 0) scale(0.975);
+        filter: blur(2px);
       }
       100% {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
       }
     }
 
@@ -5943,18 +5947,18 @@
     @media (max-width: 640px) {
       .brand-icon,
       .brand-nav-btn {
-        width: 28px !important;
-        height: 28px !important;
-        min-width: 28px !important;
-        min-height: 28px !important;
-        max-width: 28px !important;
-        max-height: 28px !important;
-        border-radius: 7px !important;
-        font-size: 1.05rem !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+        border-radius: 10px !important;
+        font-size: 1.45rem !important;
       }
 
       .bottom-panel {
-        padding: 0.25rem 0.35rem max(0.45rem, env(safe-area-inset-bottom, 0px)) !important;
+        padding: 0.3rem 0.4rem max(0.5rem, env(safe-area-inset-bottom, 0px)) !important;
       }
 
       .app-header {
@@ -5964,9 +5968,10 @@
         right: auto !important;
         width: 100% !important;
         max-width: 100% !important;
+        min-height: 63px !important;
         box-sizing: border-box !important;
         overflow: visible !important;
-        padding: 0.28rem 0.45rem !important;
+        padding: 0.4rem 0.55rem !important;
       }
 
       .header-container {
@@ -6025,9 +6030,9 @@
 
       .view-nav-btn {
         flex: 0 0 auto !important;
-        padding: 0.22rem 0.85rem !important;
-        font-size: 0.74rem !important;
-        height: 26px !important;
+        padding: 0.32rem 1rem !important;
+        font-size: 0.95rem !important;
+        height: 40px !important;
         justify-content: center !important;
         white-space: nowrap !important;
       }
@@ -6062,8 +6067,8 @@
         max-width: clamp(90px, 32vw, 150px) !important;
         margin: 0 !important;
         white-space: nowrap !important;
-        padding: 0.12rem 0.5rem !important;
-        font-size: 0.75rem !important;
+        padding: 0.18rem 0.58rem !important;
+        font-size: 0.9rem !important;
         box-sizing: border-box !important;
         overflow: hidden !important;
       }
@@ -6071,8 +6076,8 @@
       .header-actions-group {
         display: inline-flex !important;
         align-items: center !important;
-        height: 26px !important;
-        gap: 0.2rem !important;
+        height: 40px !important;
+        gap: 0.28rem !important;
         flex: 0 0 auto !important;
         justify-content: flex-end !important;
         flex-wrap: nowrap !important;
@@ -6081,12 +6086,12 @@
 
       .header-actions-group .scheme-dropdown-container,
       .header-actions-group #header-scheme-dropdown {
-        width: 26px !important;
-        height: 26px !important;
-        min-width: 26px !important;
-        min-height: 26px !important;
-        max-width: 26px !important;
-        max-height: 26px !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
         margin: 0 !important;
         padding: 0 !important;
         align-items: center !important;
@@ -6109,30 +6114,32 @@
       .header-actions-group .scheme-dropdown-summary,
       .header-actions-group .btn-temp-mode,
       .header-actions-group .theme-toggle-btn {
-        width: 26px !important;
-        height: 26px !important;
-        min-width: 26px !important;
-        min-height: 26px !important;
-        max-width: 26px !important;
-        max-height: 26px !important;
-        border-radius: 6px !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+        border-radius: 10px !important;
+        font-size: 1.15rem !important;
         padding: 0 !important;
         margin: 0 !important;
       }
 
       .brand-icon,
       .brand-nav-btn {
-        width: 26px !important;
-        height: 26px !important;
-        min-width: 26px !important;
-        min-height: 26px !important;
-        max-width: 26px !important;
-        max-height: 26px !important;
-        border-radius: 6px !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+        border-radius: 10px !important;
+        font-size: 1.45rem !important;
       }
 
       .brand-title {
-        font-size: 0.80rem !important;
+        font-size: 0.95rem !important;
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
@@ -6141,13 +6148,13 @@
       }
 
       .theme-toggle-btn {
-        width: 28px !important;
-        height: 28px !important;
-        min-width: 28px !important;
-        min-height: 28px !important;
-        max-width: 28px !important;
-        max-height: 28px !important;
-        border-radius: 7px !important;
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        min-height: 42px !important;
+        max-width: 42px !important;
+        max-height: 42px !important;
+        border-radius: 10px !important;
         flex-shrink: 0 !important;
       }
 
@@ -6944,7 +6951,7 @@ html[data-active-view="calc"] #calc-view-container,
     body[data-view="calc"] #calc-view-container {
       display: flex !important;
     }
-    @media (min-width: 768px) {
+      @media (min-width: 768px) {
       html[data-active-view="calc"] #calc-view-container,
       html.view-calc #calc-view-container,
       body.view-calc #calc-view-container,
@@ -6955,6 +6962,251 @@ html[data-active-view="calc"] #calc-view-container,
         height: 100% !important;
         max-height: 100% !important;
         flex-direction: column !important;
+      }
+    }
+
+    /* ==========================================================================
+       HIGH-CRAFT MICRO-INTERACTIONS & TRANSITIONS SUITE
+       ========================================================================== */
+    /* 1. Dark Mode Circular Clip-Path Wipe (View Transitions API) */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    /* 2. Icon Crossfade with Blur */
+    @keyframes hcIconCrossfade {
+      0% { opacity: 0; filter: blur(4px); transform: scale(0.68) rotate(-28deg); }
+      100% { opacity: 1; filter: blur(0); transform: scale(1) rotate(0deg); }
+    }
+    .hc-icon-crossfade {
+      animation: hcIconCrossfade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* 3. Number Odometer (GPU-composited per-digit reel) */
+    .hc-odo {
+      display: inline-flex;
+      align-items: baseline;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .hc-odo-col {
+      display: inline-block;
+      height: 1.15em;
+      overflow: hidden;
+      vertical-align: bottom;
+      position: relative;
+    }
+    .hc-odo-strip {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15em;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .hc-odo-strip > span {
+      display: block;
+      height: 1.15em;
+      line-height: 1.15em;
+      text-align: center;
+    }
+    .hc-odo-static {
+      display: inline-block;
+      line-height: 1.15em;
+    }
+
+    /* 4. Pulse to Confirm Ring */
+    @keyframes hcConfirmPulse {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); transform: scale(1); }
+      45% { transform: scale(1.045); }
+      100% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); transform: scale(1); }
+    }
+    .hc-pulse-confirm {
+      animation: hcConfirmPulse 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* 5. Toggle Squash */
+    @keyframes hcToggleSquash {
+      0% { transform: scale(1, 1); }
+      32% { transform: scale(1.09, 0.90); }
+      68% { transform: scale(0.96, 1.04); }
+      100% { transform: scale(1, 1); }
+    }
+    .hc-squash {
+      animation: hcToggleSquash 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* 6. Inline Validation Shake */
+    @keyframes hcInlineShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-6px); }
+      38% { transform: translateX(6px); }
+      58% { transform: translateX(-4px); }
+      78% { transform: translateX(3px); }
+    }
+    .hc-shake {
+      animation: hcInlineShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+    }
+
+    /* 7. Rubber Band Past the Edge */
+    @keyframes hcRubberLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      35% { transform: translate3d(-18px, 0, 0) scaleX(0.988); }
+      72% { transform: translate3d(5px, 0, 0) scaleX(1.004); }
+      100% { transform: translate3d(0, 0, 0) scaleX(1); }
+    }
+    @keyframes hcRubberRight {
+      0% { transform: translate3d(0, 0, 0); }
+      35% { transform: translate3d(18px, 0, 0) scaleX(0.988); }
+      72% { transform: translate3d(-5px, 0, 0) scaleX(1.004); }
+      100% { transform: translate3d(0, 0, 0) scaleX(1); }
+    }
+    .hc-rubber-left { animation: hcRubberLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+    .hc-rubber-right { animation: hcRubberRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+
+    /* 8. Delete Collapse & Smooth Expand-In */
+    @keyframes hcExpandIn {
+      0% { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .hc-expand-in {
+      animation: hcExpandIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hc-collapsing {
+      overflow: hidden !important;
+      pointer-events: none !important;
+      transition: max-height 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.18s ease,
+                  transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                  margin 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                  padding 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .hc-collapsing.hc-collapsed {
+      max-height: 0 !important;
+      opacity: 0 !important;
+      transform: translateX(-12px) scale(0.95) !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+    }
+
+    /* 9. Checkmark Draw SVG */
+    @keyframes hcCheckDraw {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .hc-check-svg {
+      display: inline-block;
+      vertical-align: -2px;
+      margin-right: 4px;
+    }
+    .hc-check-path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: hcCheckDraw 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+    }
+    .btn-compute-inline.hc-btn-done {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.38) !important;
+      color: #ffffff !important;
+    }
+
+    /* 10. Origin-Aware Menu + Staggered Icon Fan-Out */
+    .brand-nav-popup .brand-nav-btn {
+      opacity: 0;
+      transform: translateY(10px) scale(0.76);
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.18s ease,
+                  border-color 0.18s ease,
+                  box-shadow 0.18s ease;
+    }
+    .brand-nav-popup.is-open .brand-nav-btn {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .brand-nav-popup.is-open .brand-nav-btn:nth-last-child(1) { transition-delay: 0.02s; }
+    .brand-nav-popup.is-open .brand-nav-btn:nth-last-child(2) { transition-delay: 0.06s; }
+    .brand-nav-popup.is-open .brand-nav-btn:nth-last-child(3) { transition-delay: 0.10s; }
+
+    /* Origin-aware dropdown reveal with clip mask */
+    .year-dropdown-container[open] .year-dropdown-menu,
+    .sem-dropdown-container[open] .sem-dropdown-menu,
+    .scheme-dropdown-container[open] .scheme-dropdown-content {
+      animation: hcOriginMenuIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: top center;
+    }
+    @keyframes hcOriginMenuIn {
+      0% { opacity: 0; transform: translateY(-6px) scale(0.95); clip-path: inset(0 0 24% 0 round 10px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0% 0 round 10px); }
+    }
+
+    /* 11. Depth-Scaled Toast Stack */
+    .hc-toast-stack {
+      position: fixed;
+      bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9500;
+      width: min(360px, calc(100vw - 2rem));
+      height: 0;
+      pointer-events: none;
+    }
+    .hc-toast-item {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(24, 19, 16, 0.86);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--text-primary, #f8fafc);
+      font-size: 0.82rem;
+      font-weight: 600;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      pointer-events: auto;
+      cursor: pointer;
+      transform-origin: bottom center;
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.92);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease;
+    }
+    [data-theme="light"] .hc-toast-item {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(234, 88, 12, 0.28);
+      color: #1c1917;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+    .hc-toast-item.is-success { border-color: rgba(16, 185, 129, 0.48); }
+    .hc-toast-item.is-error { border-color: rgba(239, 68, 68, 0.48); }
+    .hc-toast-item.is-visible {
+      opacity: var(--toast-opacity, 1);
+      transform: translate3d(0, var(--toast-y, 0px), 0) scale(var(--toast-scale, 1));
+    }
+    .hc-toast-stack:hover .hc-toast-item.is-visible {
+      transform: translate3d(0, var(--toast-hover-y, 0px), 0) scale(1);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hc-icon-crossfade, .hc-pulse-confirm, .hc-squash, .hc-shake,
+      .hc-rubber-left, .hc-rubber-right, .hc-expand-in, .hc-check-path,
+      .hc-odo-strip, .hc-collapsing, .brand-nav-popup .brand-nav-btn,
+      .hc-toast-item {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -9577,10 +9829,18 @@ html[data-active-view="calc"] #calc-view-container,
     }
 
     if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
+      themeToggleBtn.addEventListener('click', (e) => {
         const currentTheme = htmlEl.getAttribute('data-theme') || getSystemTheme();
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        updateThemeUI(newTheme, true);
+        runDarkModeWipe(themeToggleBtn, () => {
+          updateThemeUI(newTheme, true);
+          const iconEl = document.getElementById('theme-icon');
+          if (iconEl) {
+            iconEl.classList.remove('hc-icon-crossfade');
+            void iconEl.offsetWidth;
+            iconEl.classList.add('hc-icon-crossfade');
+          }
+        });
       });
     }
 
@@ -9894,6 +10154,8 @@ html[data-active-view="calc"] #calc-view-container,
         </div>
       `;
       categoriesEl.appendChild(categoryEl);
+      categoryEl.classList.add('hc-expand-in');
+      setTimeout(() => categoryEl.classList.remove('hc-expand-in'), 280);
       addItem(categoryEl);
       recomputeCategory(categoryEl);
       recomputeAll();
@@ -9903,7 +10165,7 @@ html[data-active-view="calc"] #calc-view-container,
     function addItem(categoryEl) {
       const itemsContainer = categoryEl.querySelector('.items');
       const row = document.createElement('div');
-      row.className = 'item-row';
+      row.className = 'item-row hc-expand-in';
       row.innerHTML = `
         <div class="item-inputs">
           <input type="number" class="item-score" placeholder="Score" min="0">
@@ -9916,6 +10178,7 @@ html[data-active-view="calc"] #calc-view-container,
         </button>
       `;
       itemsContainer.appendChild(row);
+      setTimeout(() => row.classList.remove('hc-expand-in'), 280);
       saveUserData();
     }
 
@@ -10104,12 +10367,13 @@ html[data-active-view="calc"] #calc-view-container,
       const prevPercent = prevPercentVal == null ? 0 : prevPercentVal;
 
       const csText = hasItemScore ? formatCompactPercent(csPercent) : '0.00%';
-      resCsEl.textContent = csText;
-      resExamEl.textContent = hasExamScore ? formatCompactPercent(examPercent) : '--';
+      setOdometerValue(resCsEl, csText);
+      setOdometerValue(resExamEl, hasExamScore ? formatCompactPercent(examPercent) : '--');
 
       if (!hasAnyScore) {
-        resFinalEl.textContent = '--';
+        setOdometerValue(resFinalEl, '--');
         resEqEl.textContent = 'Grade: --';
+        resEqEl.dataset.prevEq = '--';
         resEqEl.style.background = 'rgba(255, 255, 255, 0.08)';
         resEqEl.style.color = 'var(--text-muted)';
         resEqEl.style.boxShadow = 'none';
@@ -10120,8 +10384,15 @@ html[data-active-view="calc"] #calc-view-container,
       const effectiveExamPercent = examPercentVal === null ? (hasItemScore ? csPercent : 0) : examPercent;
       const { finalPercent, eq } = computeFinal(csPercent, effectiveExamPercent, prevPercent);
 
-      resFinalEl.textContent = formatCompactPercent(finalPercent);
-      resEqEl.textContent = `Grade: ${eq}`;
+      setOdometerValue(resFinalEl, formatCompactPercent(finalPercent));
+      const prevEq = resEqEl.dataset.prevEq;
+      if (prevEq && prevEq !== eq && prevEq !== '--') {
+        animateTextDecode(resEqEl, `Grade: ${eq}`, 'Grade: ');
+        triggerPulseConfirm(resEqEl);
+      } else {
+        resEqEl.textContent = `Grade: ${eq}`;
+      }
+      resEqEl.dataset.prevEq = eq;
 
       if (eq === '4.00' || eq === '5.00') {
         resEqEl.style.background = 'var(--color-error-bg)';
@@ -10163,9 +10434,13 @@ html[data-active-view="calc"] #calc-view-container,
 
       if (Math.abs(sumWeights - 100) >= 0.001) {
         categoryEls.forEach(cat => {
-          cat.querySelector('.cat-weight').classList.add('error-input');
+          const wInp = cat.querySelector('.cat-weight');
+          wInp.classList.add('error-input');
+          triggerInlineShake(wInp);
         });
+        if (computeBtn) triggerInlineShake(computeBtn);
         summaryEl.textContent = `⚠️ Category weights must total 100% (currently ${sumWeights.toFixed(0)}%).`;
+        showCraftToast(`Weights total ${sumWeights.toFixed(0)}% — adjust to 100%`, 'error');
         return;
       }
 
@@ -10174,7 +10449,10 @@ html[data-active-view="calc"] #calc-view-container,
       const mode = currentMode();
 
       if (mode === 'term' && prevPercentVal === null) {
+        triggerInlineShake(prevGradeEl);
+        if (computeBtn) triggerInlineShake(computeBtn);
         summaryEl.textContent = '⚠️ Enter Prev Term Average % to compute.';
+        showCraftToast('Enter Prev Term Average % to compute', 'error');
         return;
       }
 
@@ -10185,7 +10463,10 @@ html[data-active-view="calc"] #calc-view-container,
 
       if (!isFinite(total) || total <= 0) {
         examTotalEl.classList.add('error-input');
+        triggerInlineShake(examTotalEl);
+        if (computeBtn) triggerInlineShake(computeBtn);
         summaryEl.textContent = 'Enter a valid exam total.';
+        showCraftToast('Enter a valid exam total', 'error');
         return;
       }
 
@@ -10274,6 +10555,9 @@ html[data-active-view="calc"] #calc-view-container,
       recomputeAll();
       summaryEl.textContent = '';
       saveUserData();
+      if (computeBtn) flashButtonCheckmark(computeBtn, 'Compute Minimum');
+      triggerPulseConfirm(resEqEl);
+      showCraftToast(`Min exam for ${targetEq}: ${scoreVal.toFixed(2)} / ${total.toFixed(0)}`, 'success');
     }
 
     // ----- TEMPORARY MODE ENGINE -----
@@ -10398,17 +10682,19 @@ html[data-active-view="calc"] #calc-view-container,
         const row = removeItemBtn.closest('.item-row');
         const categoryEl = removeItemBtn.closest('.category');
         if (row && categoryEl) {
-          row.remove();
-          recomputeCategory(categoryEl);
-          recomputeAll();
-          saveUserData();
+          collapseAndRemove(row, () => {
+            recomputeCategory(categoryEl);
+            recomputeAll();
+            saveUserData();
+          });
         }
       } else if (removeBtn) {
         const categoryEl = removeBtn.closest('.category');
         if (categoryEl) {
-          categoryEl.remove();
-          recomputeAll();
-          saveUserData();
+          collapseAndRemove(categoryEl, () => {
+            recomputeAll();
+            saveUserData();
+          });
         }
       }
     });
@@ -13533,6 +13819,12 @@ html[data-active-view="calc"] #calc-view-container,
         else if (deltaX > 0 && activeView === 'sheet') {
           switchView('calc', true);
         }
+        // Rubber band past the edge when already at boundary
+        else if (deltaX > 0 && activeView === 'calc') {
+          triggerRubberBand(calcContainer, 'right');
+        } else if (deltaX < 0 && activeView === 'sheet') {
+          triggerRubberBand(sheetContainer, 'left');
+        }
       }
     }, { passive: true });
 
@@ -13937,6 +14229,287 @@ html[data-active-view="calc"] #calc-view-container,
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && isZenModeActive()) exitZenMode();
     });
+
+    // ==========================================================================
+    // HIGH-CRAFT MICRO-INTERACTIONS & TRANSITIONS ENGINE
+    // ==========================================================================
+    function hcReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function runDarkModeWipe(originEl, applyChange) {
+      if (hcReducedMotion() || typeof document.startViewTransition !== 'function') {
+        applyChange();
+        return;
+      }
+      const rect = originEl ? originEl.getBoundingClientRect() : null;
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 28;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight - 28;
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      try {
+        const transition = document.startViewTransition(() => applyChange());
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(() => {});
+      } catch (_) {
+        applyChange();
+      }
+    }
+
+    function setOdometerValue(el, nextText) {
+      if (!el) return;
+      const str = String(nextText);
+      if (el.dataset.odoVal === str) return;
+      const hadPrior = el.dataset.odoVal !== undefined;
+      el.dataset.odoVal = str;
+      el.setAttribute('aria-label', str);
+
+      if (hcReducedMotion() || !hadPrior || !/\d/.test(str)) {
+        el.textContent = str;
+        return;
+      }
+
+      const chars = [...str];
+      const existingWrap = el.querySelector(':scope > .hc-odo');
+      const existingNodes = existingWrap ? [...existingWrap.children] : [];
+      const canReuse = existingWrap && existingNodes.length === chars.length &&
+        chars.every((ch, i) => (/\d/.test(ch)) === existingNodes[i].classList.contains('hc-odo-col'));
+
+      if (canReuse) {
+        chars.forEach((ch, i) => {
+          if (/\d/.test(ch)) {
+            const strip = existingNodes[i].firstElementChild;
+            if (strip) strip.style.transform = `translate3d(0, -${Number(ch) * 10}%, 0)`;
+          } else {
+            existingNodes[i].textContent = ch;
+          }
+        });
+        return;
+      }
+
+      const wrap = document.createElement('span');
+      wrap.className = 'hc-odo';
+      wrap.setAttribute('aria-hidden', 'true');
+      const stripsToAnimate = [];
+      chars.forEach((ch) => {
+        if (/\d/.test(ch)) {
+          const col = document.createElement('span');
+          col.className = 'hc-odo-col';
+          const strip = document.createElement('span');
+          strip.className = 'hc-odo-strip';
+          strip.innerHTML = '<span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>';
+          const targetDigit = Number(ch);
+          const startDigit = (targetDigit + 9) % 10;
+          strip.style.transform = `translate3d(0, -${startDigit * 10}%, 0)`;
+          col.appendChild(strip);
+          wrap.appendChild(col);
+          stripsToAnimate.push({ strip, targetDigit });
+        } else {
+          const st = document.createElement('span');
+          st.className = 'hc-odo-static';
+          st.textContent = ch;
+          wrap.appendChild(st);
+        }
+      });
+      el.innerHTML = '';
+      el.appendChild(wrap);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          stripsToAnimate.forEach(({ strip, targetDigit }) => {
+            strip.style.transform = `translate3d(0, -${targetDigit * 10}%, 0)`;
+          });
+        });
+      });
+    }
+
+    function animateTextDecode(el, finalText, fixedPrefix = '') {
+      if (!el) return;
+      if (hcReducedMotion()) {
+        el.textContent = finalText;
+        return;
+      }
+      if (el._decodeRaf) cancelAnimationFrame(el._decodeRaf);
+      const pool = '0123456789.';
+      const targetTail = finalText.slice(fixedPrefix.length);
+      const start = performance.now();
+      const duration = 200;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        const locked = Math.floor(p * targetTail.length);
+        let out = fixedPrefix;
+        for (let i = 0; i < targetTail.length; i++) {
+          if (i < locked || targetTail[i] === ' ') out += targetTail[i];
+          else out += pool[Math.floor(Math.random() * pool.length)];
+        }
+        el.textContent = out;
+        if (p < 1) {
+          el._decodeRaf = requestAnimationFrame(tick);
+        } else {
+          el.textContent = finalText;
+          el._decodeRaf = null;
+        }
+      };
+      el._decodeRaf = requestAnimationFrame(tick);
+    }
+
+    function triggerPulseConfirm(el) {
+      if (!el || hcReducedMotion()) return;
+      el.classList.remove('hc-pulse-confirm');
+      void el.offsetWidth;
+      el.classList.add('hc-pulse-confirm');
+      setTimeout(() => el.classList.remove('hc-pulse-confirm'), 520);
+    }
+
+    function triggerInlineShake(el) {
+      if (!el || hcReducedMotion()) return;
+      el.classList.remove('hc-shake');
+      void el.offsetWidth;
+      el.classList.add('hc-shake');
+      setTimeout(() => el.classList.remove('hc-shake'), 400);
+    }
+
+    function triggerSquash(el) {
+      if (!el || hcReducedMotion()) return;
+      el.classList.remove('hc-squash');
+      void el.offsetWidth;
+      el.classList.add('hc-squash');
+      setTimeout(() => el.classList.remove('hc-squash'), 340);
+    }
+
+    function triggerRubberBand(el, dir) {
+      if (!el || hcReducedMotion()) return;
+      const cls = dir === 'left' ? 'hc-rubber-left' : 'hc-rubber-right';
+      el.classList.remove('hc-rubber-left', 'hc-rubber-right');
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 420);
+    }
+
+    function collapseAndRemove(el, onDone) {
+      if (!el) return;
+      if (el.dataset.hcRemoving === '1') return;
+      el.dataset.hcRemoving = '1';
+      if (hcReducedMotion()) {
+        el.remove();
+        if (onDone) onDone();
+        return;
+      }
+      el.style.maxHeight = `${el.offsetHeight}px`;
+      el.classList.add('hc-collapsing');
+      void el.offsetHeight;
+      requestAnimationFrame(() => {
+        el.classList.add('hc-collapsed');
+      });
+      setTimeout(() => {
+        el.remove();
+        if (onDone) onDone();
+      }, 225);
+    }
+
+    function flashButtonCheckmark(btn, originalLabel) {
+      if (!btn || hcReducedMotion()) return;
+      if (btn._hcResetTimer) clearTimeout(btn._hcResetTimer);
+      const origText = btn.dataset.hcOrigText || originalLabel || btn.textContent.trim();
+      btn.dataset.hcOrigText = origText;
+      btn.classList.add('hc-btn-done');
+      triggerPulseConfirm(btn);
+      btn.innerHTML = `<svg class="hc-check-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline class="hc-check-path" points="20 6 9 17 4 12"/></svg>Computed`;
+      btn._hcResetTimer = setTimeout(() => {
+        btn.classList.remove('hc-btn-done');
+        btn.textContent = origText;
+        btn._hcResetTimer = null;
+      }, 1050);
+    }
+
+    // Depth-Scaled Toast Stack
+    var hcToastStackEl = null;
+    function getToastStack() {
+      if (!hcToastStackEl) {
+        hcToastStackEl = document.createElement('div');
+        hcToastStackEl.className = 'hc-toast-stack';
+        hcToastStackEl.setAttribute('aria-live', 'polite');
+        document.body.appendChild(hcToastStackEl);
+      }
+      return hcToastStackEl;
+    }
+
+    function layoutToastStack(stack) {
+      const items = [...stack.querySelectorAll('.hc-toast-item:not(.is-leaving)')];
+      const total = items.length;
+      items.forEach((el, idx) => {
+        const depth = total - 1 - idx; // 0 = newest (front)
+        const scale = Math.max(0.84, 1 - depth * 0.055);
+        const y = -(depth * 10);
+        const hoverY = -(depth * 52);
+        const opacity = depth > 2 ? 0 : Math.max(0.45, 1 - depth * 0.22);
+        el.style.setProperty('--toast-scale', scale);
+        el.style.setProperty('--toast-y', `${y}px`);
+        el.style.setProperty('--toast-hover-y', `${hoverY}px`);
+        el.style.setProperty('--toast-opacity', opacity);
+        el.style.zIndex = String(100 + idx);
+      });
+    }
+
+    function showCraftToast(message, type = 'info') {
+      const stack = getToastStack();
+      const item = document.createElement('div');
+      item.className = `hc-toast-item is-${type}`;
+      const iconHtml = type === 'success'
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline class="hc-check-path" points="20 6 9 17 4 12"/></svg>`
+        : type === 'error'
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+      item.innerHTML = `${iconHtml}<span>${message}</span>`;
+      stack.appendChild(item);
+
+      const dismiss = () => {
+        if (item.classList.contains('is-leaving')) return;
+        item.classList.add('is-leaving');
+        item.classList.remove('is-visible');
+        layoutToastStack(stack);
+        setTimeout(() => item.remove(), 260);
+      };
+      item.addEventListener('click', dismiss);
+
+      // Keep stack tidy (max 3 visible)
+      const active = [...stack.querySelectorAll('.hc-toast-item:not(.is-leaving)')];
+      if (active.length > 3) {
+        active[0].click();
+      }
+      layoutToastStack(stack);
+      requestAnimationFrame(() => item.classList.add('is-visible'));
+      setTimeout(dismiss, 2800);
+    }
+
+    // Magnetic Buttons (Fine-pointer desktop only) + Toggle Squash
+    (function initHighCraftControls() {
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (finePointer && !hcReducedMotion()) {
+        const magnetSelectors = ['#compute', '#btn-view-toggle', '#theme-toggle', '#brand-nav-trigger', '#btn-temp-mode'];
+        magnetSelectors.forEach((sel) => {
+          const btn = document.querySelector(sel);
+          if (!btn) return;
+          btn.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const r = btn.getBoundingClientRect();
+            const dx = Math.max(-4, Math.min(4, ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 3.5));
+            const dy = Math.max(-3.5, Math.min(3.5, ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3));
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const squashTarget = e.target.closest('#btn-view-toggle, #btn-temp-mode, .year-tab-btn');
+        if (squashTarget) triggerSquash(squashTarget);
+      });
+    })();
   </script>
 
 
