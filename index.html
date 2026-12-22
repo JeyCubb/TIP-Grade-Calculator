@@ -7211,24 +7211,8 @@ html[data-active-view="calc"] #calc-view-container,
       font-variant-numeric: tabular-nums;
       color: var(--text-muted);
     }
-    .cs-weight-bar {
-      width: 48px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
-      overflow: hidden;
-    }
-    .cs-weight-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent-primary, #f97316);
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-    }
     .cs-weight-meter.is-exact { color: var(--color-success, #10b981); }
-    .cs-weight-meter.is-exact .cs-weight-bar-fill { background: var(--color-success, #10b981); }
     .cs-weight-meter.is-over { color: var(--color-error, #ef4444); }
-    .cs-weight-meter.is-over .cs-weight-bar-fill { background: var(--color-error, #ef4444); }
     .cs-empty-state {
       padding: 1rem 0.9rem;
       border: 1px dashed var(--border-color);
@@ -7491,7 +7475,6 @@ html[data-active-view="calc"] #calc-view-container,
             <div class="card-title" style="display: flex; align-items: center; width: 100%; gap: 0.5rem;">
               <span>Class Standing</span>
               <div class="cs-weight-meter" id="cs-weight-meter" title="Category weights should sum to 100%">
-                <div class="cs-weight-bar"><div class="cs-weight-bar-fill" id="cs-weight-bar-fill"></div></div>
                 <span id="cs-weight-meter-text">100%</span>
               </div>
             </div>
@@ -14411,15 +14394,13 @@ html[data-active-view="calc"] #calc-view-container,
 
       const sumW = cats.reduce((acc, c) => acc + (parseFloat(c.querySelector('.cat-weight')?.value) || 0), 0);
       const meter = document.getElementById('cs-weight-meter');
-      const fill = document.getElementById('cs-weight-bar-fill');
       const txt = document.getElementById('cs-weight-meter-text');
       const computeBtn = document.getElementById('compute');
-      if (meter && fill && txt) {
+      if (meter && txt) {
         const isExact = Math.abs(sumW - 100) < 0.01 && cats.length > 0;
         const isOver = sumW > 100.01;
         meter.classList.toggle('is-exact', isExact);
         meter.classList.toggle('is-over', isOver);
-        fill.style.width = `${Math.max(0, Math.min(100, sumW))}%`;
         if (isExact) {
           txt.textContent = '100%';
           meter.title = 'Category weights total 100% — ready to compute';
