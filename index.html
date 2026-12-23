@@ -3942,6 +3942,36 @@
       border-color: rgba(249, 115, 22, 0.4);
     }
 
+    .profile-cloud-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.35rem;
+      border-radius: var(--radius-sm);
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      color: var(--accent-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .profile-cloud-spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(249, 115, 22, 0.25);
+      border-top-color: var(--accent-primary);
+      animation: profileCloudSpin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes profileCloudSpin {
+      to { transform: rotate(360deg); }
+    }
+
     .profile-modal-grid-header {
       display: none !important;
     }
@@ -8950,6 +8980,18 @@ html[data-active-view="calc"] #calc-view-container,
       if (!listEl) return;
 
       listEl.innerHTML = '';
+      if (!isCloudProfilesLoaded) {
+        const loadingEl = document.createElement('div');
+        loadingEl.className = 'profile-cloud-loading';
+        loadingEl.id = 'profile-cloud-loading';
+        loadingEl.setAttribute('role', 'status');
+        loadingEl.setAttribute('aria-live', 'polite');
+        loadingEl.innerHTML = `
+          <span class="profile-cloud-spinner" aria-hidden="true"></span>
+          <span>Loading profiles from cloud...</span>
+        `;
+        listEl.appendChild(loadingEl);
+      }
       const selectableProfiles = userProfiles.filter(u => u !== 'No Profile');
 
       if (selectableProfiles.length === 0) {
@@ -9329,6 +9371,7 @@ html[data-active-view="calc"] #calc-view-container,
     let firebaseDb = null;
     let isCloudUpdating = false;
     let hasReceivedInitialCloudData = false;
+    let isCloudProfilesLoaded = false;
     const clientId = 'client_' + Math.random().toString(36).substring(2, 11);
     let cloudSyncDebounceTimer = null;
 
@@ -9342,6 +9385,12 @@ html[data-active-view="calc"] #calc-view-container,
           return;
         }
         if (typeof firebase !== 'undefined') {
+          setTimeout(() => {
+            if (!isCloudProfilesLoaded) {
+              isCloudProfilesLoaded = true;
+              renderProfileModalList();
+            }
+          }, 12000);
           const config = {
             databaseURL: "https://jeycub-stardew-farm-calendar-default-rtdb.firebaseio.com/"
           };
@@ -9352,6 +9401,7 @@ html[data-active-view="calc"] #calc-view-container,
 
           // Listen for remote profile updates in Realtime Database
           firebaseDb.ref('tip_grade_calculator').on('value', snapshot => {
+            isCloudProfilesLoaded = true;
             const cloudData = snapshot.val();
             if (cloudData && typeof cloudData === 'object') {
               // Ignore cloud updates triggered by THIS same browser window
@@ -9508,11 +9558,15 @@ html[data-active-view="calc"] #calc-view-container,
               isCloudUpdating = false;
               hasReceivedInitialCloudData = true;
               setCloudStatus(true);
+            } else {
+              renderProfileModalList();
             }
           }, err => {
             // Listener was rejected (e.g. Firebase security rules deny access)
             console.warn("Firebase listener cancelled:", err);
+            isCloudProfilesLoaded = true;
             hasReceivedInitialCloudData = true;
+            renderProfileModalList();
             setCloudStatus(false, err);
           });
 
