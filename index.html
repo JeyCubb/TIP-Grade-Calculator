@@ -6039,15 +6039,17 @@
       }
 
       .header-nav-row {
-        position: absolute !important;
-        left: 50% !important;
-        top: 50% !important;
-        transform: translate(-50%, -50%) !important;
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        order: 2 !important;
         display: flex !important;
         justify-content: center !important;
         align-items: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
         width: auto !important;
-        flex: 0 0 auto !important;
         margin: 0 !important;
         z-index: 10 !important;
         pointer-events: auto !important;
@@ -6058,7 +6060,7 @@
         transform: none !important;
         left: auto !important;
         width: auto !important;
-        max-width: none !important;
+        max-width: 100% !important;
         margin: 0 !important;
         display: inline-flex !important;
         justify-content: center !important;
@@ -6066,10 +6068,10 @@
       }
 
       .view-nav-btn {
-        flex: 0 0 auto !important;
-        padding: 0.32rem 1rem !important;
-        font-size: 0.95rem !important;
-        height: 40px !important;
+        flex: 0 1 auto !important;
+        padding: 0.28rem 0.8rem !important;
+        font-size: 0.88rem !important;
+        height: 38px !important;
         justify-content: center !important;
         white-space: nowrap !important;
       }
@@ -6086,10 +6088,10 @@
       }
 
       .header-profile-group {
-        order: 2 !important;
+        order: 3 !important;
         display: inline-flex !important;
         align-items: center !important;
-        margin-left: auto !important;
+        margin-left: 0 !important;
         flex: 0 0 auto !important;
         justify-content: flex-end !important;
         z-index: 5 !important;
