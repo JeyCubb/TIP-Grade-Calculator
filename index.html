@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <!-- App Version: v=2.8.4 -->
+  <!-- App Version: v=2.8.5 -->
   <title>JeyCub Grade Calculator</title>
   <script>
     (function() {
@@ -7663,11 +7663,13 @@ html[data-active-view="calc"] #calc-view-container,
     .hc-peak-end-done:hover { opacity: 0.92; }
     .hc-peak-end-done:active { transform: scale(0.97); }
 
-    /* Disable iPadOS long-press text selection callout on buttons, dock controls, and modals */
+    /* Disable iOS, iPadOS, and Android long-press text selection & context menu on buttons, dock controls, and modals */
     body, button, #theme-toggle, .theme-toggle-btn, .brand-nav-btn, .bottom-panel, .profile-modal-overlay, .profile-modal-dialog {
       -webkit-user-select: none;
+      -moz-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
     input, textarea, [contenteditable] {
       -webkit-user-select: text;
@@ -15165,6 +15167,17 @@ html[data-active-view="calc"] #calc-view-container,
       document.addEventListener('click', (e) => {
         const squashTarget = e.target.closest('#btn-view-toggle, #btn-temp-mode, .year-tab-btn');
         if (squashTarget) triggerSquash(squashTarget);
+      });
+
+      // Suppress Android/iOS/iPadOS long-press contextmenu & selection on buttons/dock/modals
+      const isEditable = (el) => !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"], [contenteditable=""]'));
+      document.addEventListener('contextmenu', (e) => {
+        if (!isEditable(e.target) && e.target && e.target.closest && e.target.closest('button, #theme-toggle, .theme-toggle-btn, .brand-nav-btn, .bottom-panel, .profile-modal-overlay, .profile-modal-dialog')) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('selectstart', (e) => {
+        if (!isEditable(e.target)) e.preventDefault();
       });
 
       // #02 Ripple (delegated, safe ripple hosts only)
