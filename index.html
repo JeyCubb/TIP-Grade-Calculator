@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <!-- App Version: v=2.8.2 -->
+  <!-- App Version: v=2.8.3 -->
   <title>JeyCub Grade Calculator</title>
   <script>
     (function() {
@@ -7469,12 +7469,208 @@ html[data-active-view="calc"] #calc-view-container,
       transform-style: preserve-3d;
     }
 
+    /* ==========================================================================
+       15. 20 DESIGN LAWS (Peak-End Rule, Goal-Gradient, Zeigarnik, Von Restorff) & LIQUID GLASS SLOSH
+       ========================================================================== */
+    .cs-weight-meter {
+      position: relative;
+      padding: 0.16rem 0.5rem 0.28rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.26s ease;
+    }
+    [data-theme="light"] .cs-weight-meter {
+      background: rgba(15, 23, 42, 0.03);
+    }
+    .cs-weight-meter::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 2px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary, #f97316) var(--weight-pct, 0%), rgba(148, 163, 184, 0.22) var(--weight-pct, 0%));
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cs-weight-meter.is-near {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+    .cs-weight-meter.is-near::after {
+      background: linear-gradient(90deg, #f97316, #fbbf24 var(--weight-pct, 85%), rgba(148, 163, 184, 0.22) var(--weight-pct, 85%));
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.38);
+    }
+    .cs-weight-meter.is-exact {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.18);
+    }
+    .cs-weight-meter.is-exact::after {
+      background: linear-gradient(90deg, #10b981, #34d399);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+    }
+    .cs-weight-meter.is-over {
+      border-color: rgba(239, 68, 68, 0.48);
+      background: rgba(239, 68, 68, 0.1);
+    }
+    .cs-weight-meter.is-over::after {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+    }
+
+    /* Von Restorff celebration state on Dean's List equivalent grade */
+    .eq-badge.is-deans-list {
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #ffffff !important;
+    }
+
+    /* #10 Liquid Glass Slosh (glass sloshes then settles) */
+    @keyframes hcLiquidSlosh {
+      0%   { transform: scale(1, 1) skewX(0deg); }
+      18%  { transform: scale(1.08, 0.91) skewX(-5deg); }
+      38%  { transform: scale(0.95, 1.07) skewX(4deg); }
+      58%  { transform: scale(1.035, 0.965) skewX(-2.2deg); }
+      78%  { transform: scale(0.99, 1.015) skewX(0.9deg); }
+      100% { transform: scale(1, 1) skewX(0deg); }
+    }
+    .hc-liquid-slosh {
+      animation: hcLiquidSlosh 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center bottom;
+    }
+
+    /* Confetti burst */
+    .hc-confetti-piece {
+      position: fixed;
+      width: 7px;
+      height: 11px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 10090;
+      animation: hcConfettiFly 0.8s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+    }
+    @keyframes hcConfettiFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--cx)), calc(-50% + var(--cy))) rotate(var(--cr)) scale(0.55); }
+    }
+
+    /* Peak-End Rule Completion Overlay */
+    .hc-peak-end-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10080;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(6, 5, 4, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    [data-theme="light"] .hc-peak-end-overlay {
+      background: rgba(15, 23, 42, 0.32);
+    }
+    .hc-peak-end-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hc-peak-end-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-card);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 24px;
+      padding: 1.85rem 1.5rem 1.45rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.65rem;
+      transform: translateY(14px) scale(0.92);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="light"] .hc-peak-end-card {
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16);
+    }
+    .hc-peak-end-overlay.is-open .hc-peak-end-card {
+      transform: translateY(0) scale(1);
+    }
+    .hc-peak-end-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      margin-bottom: 0.25rem;
+      animation: hcPeakBadgePop 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes hcPeakBadgePop {
+      0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+      55% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+      78% { transform: scale(0.96) rotate(-1.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .hc-peak-end-hero {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .hc-peak-end-sub {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 30ch;
+    }
+    .hc-peak-end-pill {
+      margin-top: 0.15rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #10b981;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .hc-peak-end-done {
+      margin-top: 0.65rem;
+      width: 100%;
+      padding: 0.72rem 1.2rem;
+      border: none;
+      border-radius: 14px;
+      background: var(--text-primary);
+      color: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.18s ease;
+    }
+    .hc-peak-end-done:hover { opacity: 0.92; }
+    .hc-peak-end-done:active { transform: scale(0.97); }
+
     @media (prefers-reduced-motion: reduce) {
       .hc-icon-crossfade, .hc-pulse-confirm, .hc-squash, .hc-shake,
       .hc-rubber-left, .hc-rubber-right, .hc-expand-in, .hc-check-path,
       .hc-odo-strip, .hc-collapsing, .brand-nav-popup .brand-nav-btn,
       .hc-toast-item, .hc-btn-ripple-wave, #compute::after, #btn-view-toggle::after,
-      .remove-category:hover svg, .remove-item:hover svg {
+      .remove-category:hover svg, .remove-item:hover svg,
+      .hc-liquid-slosh, .hc-confetti-piece, .hc-peak-end-badge,
+      .hc-peak-end-overlay, .hc-peak-end-card {
         animation: none !important;
         transition: none !important;
       }
@@ -10665,6 +10861,7 @@ html[data-active-view="calc"] #calc-view-container,
         setOdometerValue(resFinalEl, '--');
         resEqEl.textContent = 'Grade: --';
         resEqEl.dataset.prevEq = '--';
+        resEqEl.classList.remove('is-deans-list');
         resEqEl.style.background = 'rgba(255, 255, 255, 0.08)';
         resEqEl.style.color = 'var(--text-muted)';
         resEqEl.style.boxShadow = 'none';
@@ -10677,22 +10874,33 @@ html[data-active-view="calc"] #calc-view-container,
 
       setOdometerValue(resFinalEl, formatCompactPercent(finalPercent));
       const prevEq = resEqEl.dataset.prevEq;
+      const isDeans = eq === '1.00' || eq === '1.25' || eq === '1.50';
+      const wasDeans = prevEq === '1.00' || prevEq === '1.25' || prevEq === '1.50';
       if (prevEq && prevEq !== eq && prevEq !== '--') {
         animateTextDecode(resEqEl, `Grade: ${eq}`, 'Grade: ');
-        triggerPulseConfirm(resEqEl);
+        if (isDeans && !wasDeans) {
+          triggerLiquidSlosh(resEqEl);
+        } else {
+          triggerPulseConfirm(resEqEl);
+        }
       } else {
         resEqEl.textContent = `Grade: ${eq}`;
       }
       resEqEl.dataset.prevEq = eq;
+      resEqEl.classList.toggle('is-deans-list', isDeans);
 
       if (eq === '4.00' || eq === '5.00') {
         resEqEl.style.background = 'var(--color-error-bg)';
         resEqEl.style.color = 'var(--color-error)';
         resEqEl.style.boxShadow = 'none';
-      } else {
+      } else if (!isDeans) {
         resEqEl.style.background = 'var(--accent-primary)';
         resEqEl.style.color = '#fff';
         resEqEl.style.boxShadow = '0 4px 12px var(--accent-glow)';
+      } else {
+        resEqEl.style.background = '';
+        resEqEl.style.color = '';
+        resEqEl.style.boxShadow = '';
       }
     }
 
@@ -10782,24 +10990,13 @@ html[data-active-view="calc"] #calc-view-container,
         recomputeAll();
         summaryEl.textContent = '';
         saveUserData();
+        triggerLiquidSlosh(resEqEl);
 
-        showCustomAlert({
-          title: `Target ${targetEq} Met!`,
-          iconBg: 'rgba(16, 185, 129, 0.15)',
-          iconColor: 'var(--color-success)',
-          iconSvg: `
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="9 12 12 15 16 10"></polyline>
-            </svg>
-          `,
-          htmlContent: `
-            <div style="background: var(--bg-input); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 0.65rem 0.85rem; width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; overflow: hidden;">
-              <span style="font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; white-space: nowrap;">Minimum Exam Needed:</span>
-              <span style="font-size: 0.95rem; font-weight: 700; color: var(--color-success); font-family: inherit; white-space: nowrap;">0.00 / ${total.toFixed(0)}</span>
-            </div>
-          `,
-          okText: 'Got it'
+        showPeakEndCard({
+          hero: `Target ${targetEq} Met!`,
+          sub: 'Your Class Standing already locks in this target grade.',
+          pill: `Min Exam Needed: 0.00 / ${total.toFixed(0)}`,
+          okText: 'Done'
         });
         return;
       }
@@ -14572,22 +14769,30 @@ html[data-active-view="calc"] #calc-view-container,
       const txt = document.getElementById('cs-weight-meter-text');
       const computeBtn = document.getElementById('compute');
       if (meter && txt) {
+        const wasExact = meter.classList.contains('is-exact');
+        const hadInit = meter.dataset.hcInit === '1';
         const isExact = Math.abs(sumW - 100) < 0.01 && cats.length > 0;
         const isOver = sumW > 100.01;
+        const isNear = !isExact && !isOver && sumW >= 80;
+        const clampedPct = Math.max(0, Math.min(100, Math.round(sumW)));
+        meter.style.setProperty('--weight-pct', `${clampedPct}%`);
         meter.classList.toggle('is-exact', isExact);
         meter.classList.toggle('is-over', isOver);
+        meter.classList.toggle('is-near', isNear);
         if (isExact) {
-          txt.textContent = '100%';
+          txt.textContent = '100% Ready';
           meter.title = 'Category weights total 100% — ready to compute';
+          if (hadInit && !wasExact) triggerLiquidSlosh(meter);
         } else if (isOver) {
           const over = (sumW - 100).toFixed(0);
-          txt.textContent = `${sumW.toFixed(0)}% (-${over}%)`;
+          txt.textContent = `${sumW.toFixed(0)}% • -${over}%`;
           meter.title = `Weights are ${over}% over 100% — reduce a category weight`;
         } else {
           const rem = (100 - sumW).toFixed(0);
-          txt.textContent = `${sumW.toFixed(0)}% (+${rem}%)`;
+          txt.textContent = `${sumW.toFixed(0)}% • ${rem}% left`;
           meter.title = `Add ${rem}% more weight across categories to reach 100%`;
         }
+        meter.dataset.hcInit = '1';
       }
       if (computeBtn) {
         if (cats.length === 0) {
@@ -14747,6 +14952,76 @@ html[data-active-view="calc"] #calc-view-container,
       void el.offsetWidth;
       el.classList.add('hc-squash');
       setTimeout(() => el.classList.remove('hc-squash'), 340);
+    }
+
+    function triggerLiquidSlosh(el) {
+      if (!el || hcReducedMotion()) return;
+      el.classList.remove('hc-liquid-slosh');
+      void el.offsetWidth;
+      el.classList.add('hc-liquid-slosh');
+      setTimeout(() => el.classList.remove('hc-liquid-slosh'), 640);
+    }
+
+    function triggerConfettiBurst(anchorEl) {
+      if (hcReducedMotion()) return;
+      const r = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : null;
+      const cx = (r && r.width) ? (r.left + r.width / 2) : (window.innerWidth / 2);
+      const cy = (r && r.height) ? (r.top + r.height / 2) : (window.innerHeight * 0.42);
+      const colors = ['#10b981', '#34d399', '#f97316', '#fbbf24', '#38bdf8', '#a78bfa'];
+      for (let i = 0; i < 16; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'hc-confetti-piece';
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+        const speed = 42 + Math.random() * 64;
+        piece.style.left = `${cx}px`;
+        piece.style.top = `${cy}px`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--cx', `${(Math.cos(angle) * speed).toFixed(1)}px`);
+        piece.style.setProperty('--cy', `${(Math.sin(angle) * speed + 28 + Math.random() * 24).toFixed(1)}px`);
+        piece.style.setProperty('--cr', `${((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260)).toFixed(0)}deg`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 820);
+      }
+    }
+
+    var _hcPeakEndEl = null;
+    function showPeakEndCard({ hero = 'Done!', sub = '', pill = '', okText = 'Done' } = {}) {
+      if (!_hcPeakEndEl) {
+        _hcPeakEndEl = document.createElement('div');
+        _hcPeakEndEl.className = 'hc-peak-end-overlay';
+        _hcPeakEndEl.setAttribute('role', 'dialog');
+        _hcPeakEndEl.setAttribute('aria-modal', 'true');
+        document.body.appendChild(_hcPeakEndEl);
+      }
+      const close = () => {
+        if (!_hcPeakEndEl) return;
+        _hcPeakEndEl.classList.remove('is-open');
+        document.removeEventListener('keydown', onKey);
+      };
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      _hcPeakEndEl.innerHTML = `
+        <div class="hc-peak-end-card">
+          <div class="hc-peak-end-badge">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline class="hc-check-path" points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="hc-peak-end-hero">${hero}</h3>
+          ${sub ? `<p class="hc-peak-end-sub">${sub}</p>` : ''}
+          ${pill ? `<div class="hc-peak-end-pill">${pill}</div>` : ''}
+          <button type="button" class="hc-peak-end-done">${okText}</button>
+        </div>
+      `;
+      _hcPeakEndEl.onclick = (e) => { if (e.target === _hcPeakEndEl) close(); };
+      const doneBtn = _hcPeakEndEl.querySelector('.hc-peak-end-done');
+      if (doneBtn) doneBtn.onclick = close;
+      document.addEventListener('keydown', onKey);
+      requestAnimationFrame(() => {
+        _hcPeakEndEl.classList.add('is-open');
+        const badge = _hcPeakEndEl.querySelector('.hc-peak-end-badge');
+        if (badge) triggerConfettiBurst(badge);
+        if (doneBtn) doneBtn.focus();
+      });
     }
 
     function triggerRubberBand(el, dir) {
