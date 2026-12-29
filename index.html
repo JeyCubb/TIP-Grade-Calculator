@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <!-- App Version: v=2.8.3 -->
+  <!-- App Version: v=2.8.4 -->
   <title>JeyCub Grade Calculator</title>
   <script>
     (function() {
@@ -7662,6 +7662,18 @@ html[data-active-view="calc"] #calc-view-container,
     }
     .hc-peak-end-done:hover { opacity: 0.92; }
     .hc-peak-end-done:active { transform: scale(0.97); }
+
+    /* Disable iPadOS long-press text selection callout on buttons, dock controls, and modals */
+    body, button, #theme-toggle, .theme-toggle-btn, .brand-nav-btn, .bottom-panel, .profile-modal-overlay, .profile-modal-dialog {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea, [contenteditable] {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .hc-icon-crossfade, .hc-pulse-confirm, .hc-squash, .hc-shake,
