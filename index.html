@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <!-- App Version: v=2.8.1 -->
+  <!-- App Version: v=2.8.2 -->
   <title>JeyCub Grade Calculator</title>
   <script>
     (function() {
@@ -7351,11 +7351,130 @@ html[data-active-view="calc"] #calc-view-container,
       }
     }
 
+    /* ==========================================================================
+       14. 36-WAYS BUTTON MICRO-INTERACTIONS (Ripple, Shine, Fill Sweep, Spotlight, Press Down, Delete Wiggle, 3D Tilt)
+       ========================================================================== */
+    .hc-btn-ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+    .hc-btn-ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.32);
+      transform: scale(0);
+      pointer-events: none;
+      animation: hcRippleExpand 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    [data-theme="light"] .hc-btn-ripple-wave {
+      background: rgba(234, 88, 12, 0.22);
+    }
+    @keyframes hcRippleExpand {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* #09 Shine diagonal sheen on #compute & #btn-view-toggle */
+    #compute,
+    #btn-view-toggle {
+      position: relative;
+      overflow: hidden;
+    }
+    #compute::after,
+    #btn-view-toggle::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 42%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #compute:hover::after,
+      #btn-view-toggle:hover::after {
+        animation: hcBtnShine 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    }
+    @keyframes hcBtnShine {
+      0% { left: -65%; }
+      100% { left: 135%; }
+    }
+
+    /* #07 Fill Sweep + #11 Spotlight on .btn-add-action, .year-dropdown-summary, .sem-dropdown-summary */
+    .btn-add-action,
+    .year-dropdown-summary,
+    .sem-dropdown-summary {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-add-action::before,
+    .year-dropdown-summary::before,
+    .sem-dropdown-summary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), rgba(249, 115, 22, 0.22), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-add-action.is-spotlight::before,
+      .year-dropdown-summary.is-spotlight::before,
+      .sem-dropdown-summary.is-spotlight::before {
+        opacity: 1;
+      }
+    }
+    .btn-add-action {
+      background-image: linear-gradient(90deg, rgba(249, 115, 22, 0.16), rgba(249, 115, 22, 0.16));
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-add-action:hover {
+        background-size: 100% 100%;
+      }
+    }
+
+    /* #01 Press Down tactile active push */
+    #compute:active,
+    .btn-add-action:active {
+      transform: translateY(1.5px) scale(0.97) !important;
+    }
+
+    /* #28 Delete Wiggle */
+    @keyframes hcTrashWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      22% { transform: rotate(-14deg); }
+      52% { transform: rotate(12deg); }
+      78% { transform: rotate(-6deg); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .remove-category:hover svg,
+      .remove-item:hover svg {
+        animation: hcTrashWiggle 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        transform-origin: center top;
+      }
+    }
+
+    /* #05 3D Tilt transition on .brand-nav-popup .brand-nav-btn */
+    .brand-nav-popup .brand-nav-btn {
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .hc-icon-crossfade, .hc-pulse-confirm, .hc-squash, .hc-shake,
       .hc-rubber-left, .hc-rubber-right, .hc-expand-in, .hc-check-path,
       .hc-odo-strip, .hc-collapsing, .brand-nav-popup .brand-nav-btn,
-      .hc-toast-item {
+      .hc-toast-item, .hc-btn-ripple-wave, #compute::after, #btn-view-toggle::after,
+      .remove-category:hover svg, .remove-item:hover svg {
         animation: none !important;
         transition: none !important;
       }
@@ -14760,6 +14879,59 @@ html[data-active-view="calc"] #calc-view-container,
         const squashTarget = e.target.closest('#btn-view-toggle, #btn-temp-mode, .year-tab-btn');
         if (squashTarget) triggerSquash(squashTarget);
       });
+
+      // #02 Ripple (delegated, safe ripple hosts only)
+      if (!hcReducedMotion()) {
+        document.addEventListener('pointerdown', (e) => {
+          const target = e.target && e.target.closest ? e.target.closest('#compute, #btn-view-toggle, .btn-add-action, .year-tab-btn') : null;
+          if (!target) return;
+          const r = target.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          target.classList.add('hc-btn-ripple-host');
+          const size = Math.max(r.width, r.height);
+          const wave = document.createElement('span');
+          wave.className = 'hc-btn-ripple-wave';
+          wave.style.width = `${size}px`;
+          wave.style.height = `${size}px`;
+          wave.style.left = `${e.clientX - r.left - size / 2}px`;
+          wave.style.top = `${e.clientY - r.top - size / 2}px`;
+          target.appendChild(wave);
+          setTimeout(() => wave.remove(), 520);
+        });
+      }
+
+      // #11 Spotlight (--mx / --my) & #05 3D Tilt on fine-pointer desktop
+      if (finePointer && !hcReducedMotion()) {
+        document.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const spot = e.target && e.target.closest ? e.target.closest('.btn-add-action, .year-dropdown-summary, .sem-dropdown-summary') : null;
+          if (spot) {
+            const r = spot.getBoundingClientRect();
+            spot.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+            spot.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+            spot.classList.add('is-spotlight');
+          }
+          const tiltBtn = e.target && e.target.closest ? e.target.closest('.brand-nav-popup .brand-nav-btn') : null;
+          if (tiltBtn) {
+            const r = tiltBtn.getBoundingClientRect();
+            const px = (e.clientX - r.left) / (r.width || 1) - 0.5;
+            const py = (e.clientY - r.top) / (r.height || 1) - 0.5;
+            const rx = Math.max(-6, Math.min(6, -py * 12));
+            const ry = Math.max(-6, Math.min(6, px * 12));
+            tiltBtn.style.transform = `perspective(420px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-2px) scale(1.06)`;
+          }
+        });
+        document.addEventListener('pointerout', (e) => {
+          const spot = e.target && e.target.closest ? e.target.closest('.btn-add-action, .year-dropdown-summary, .sem-dropdown-summary') : null;
+          if (spot && (!e.relatedTarget || !spot.contains(e.relatedTarget))) {
+            spot.classList.remove('is-spotlight');
+          }
+          const tiltBtn = e.target && e.target.closest ? e.target.closest('.brand-nav-popup .brand-nav-btn') : null;
+          if (tiltBtn && (!e.relatedTarget || !tiltBtn.contains(e.relatedTarget))) {
+            tiltBtn.style.transform = '';
+          }
+        });
+      }
     })();
   </script>
 
